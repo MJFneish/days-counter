@@ -34,8 +34,8 @@ app build, UI smoke test + screenshots).
 - [x] `yarn bump` also writes `ios/project.yml` (x.y.z + shared build number); icon generator
       writes both apps
 - [x] CI (`.github/workflows/ci.yml`): Android unit tests (Linux), i18n copies identical, iOS
-      `swift test` + app build + UI test on the simulator (macOS), APK on demand; `ci/**` scratch
-      branches for getting iOS code to compile
+      `swift test` + app build + UI test on the simulator (macOS), APK on demand; since 2026-12-14
+      iOS only every 10th version (`x.y1.0` tags) or by hand — no more `ci/**` scratch branches
 - [x] Locale key-parity test in both apps
 
 ## v2 Phase 3 — Countdown engine, both apps (2.0.0-alpha.3) ✅

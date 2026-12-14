@@ -30,8 +30,9 @@ behaviour is made — and verified — in both.
 ## iOS (`ios/`)
 
 This machine is Windows: there is no Xcode, so iOS is built and tested on GitHub's macOS runners
-(the `ios` job in `.github/workflows/ci.yml`; the repo is public, so minutes are free, but a run
-takes several minutes). One run covers:
+(the `ios` job in `.github/workflows/ci.yml`). **It runs only every 10th version** — on the tag of
+an `x.y1.0` release (v2.1.0, v2.11.0, …) — or by hand when the user asks (`gh workflow run CI
+-f ios=true`); in between, say which version will first test a feature's iOS part. One run covers:
 
 - `swift test` in `ios/DaysCounterCore` — the engine's and app logic's XCTest suites (the same
   cases as the JUnit ones).
@@ -40,9 +41,8 @@ takes several minutes). One run covers:
   (`gh run download <run> -n ios-screenshots`) — look at those instead of guessing.
 - The shared-data check: the i18n JSON must be identical in both apps.
 
-Push new Swift code to a `ci/<topic>` scratch branch first, read errors with
-`gh run view <run> --log-failed`, fix them all in one round, and commit the finished change on
-`develop` only once CI is green.
+Read errors with `gh run view <run> --log-failed` and fix them all in one round; artifacts are
+kept 3 days.
 
 ## Content / i18n-only changes
 

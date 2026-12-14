@@ -51,11 +51,13 @@ names in those sections are v1's (TypeScript, in git history) unless a Kotlin/Sw
 - **No Mac on this machine.** The iOS app is compiled and tested on GitHub's macOS runners — the
   `ios` job in `.github/workflows/ci.yml`: `swift test` in `ios/DaysCounterCore`, then XcodeGen +
   `xcodebuild test` (app build + UI smoke test on the newest iPhone simulator), screenshots in the
-  `ios-screenshots` artifact. The repo is public, so macOS minutes are free — but each run takes
-  several minutes: fix every compile error from one log in one round.
-- **Get iOS code compiling on a scratch branch** (`ci/<something>`, which CI also runs) — not on
-  `develop`, where every commit is a version. Once green, fast-forward `develop` to it, tag, push,
-  and delete the scratch branch.
+  `ios-screenshots` artifact (kept 3 days). Each run takes several minutes: fix every compile error
+  from one log in one round.
+- **The `ios` job runs only every 10th version** (the user's rule for all their projects, since
+  2026-12-14): on the tag of an `x.y1.0` release — v2.1.0, then v2.11.0, v2.21.0 … — or by hand
+  when the user asks (`gh workflow run CI -f ios=true`, `--ref <branch>` for another branch).
+  Between them a feature's iOS part is written but not compiled: say which version will first test
+  it ("iOS untested until v2.11.0"). The `ci/<something>` scratch branches are gone with it.
 - **Layout:** `project.yml` (XcodeGen; `DaysCounter.xcodeproj` and the Info.plists are generated,
   not committed), `DaysCounterCore/` (Swift package: engine + app logic + their XCTest suites, and
   the i18n JSON in `Resources/`), `DaysCounter/` (the SwiftUI app), `DaysCounterUITests/` (the UI
@@ -357,7 +359,8 @@ gh run list --limit 5 ; gh run view <id> --log-failed ; gh run download <id> -n 
 
 ## Conventions to keep following
 
-- Every feature in **both** apps, tested on both (Android: unit tests + emulator; iOS: CI).
+- Every feature in **both** apps (Android tested by unit tests + emulator; iOS by CI at every 10th
+  version).
 - The same strings in both apps: edit `android/app/src/main/assets/i18n/*.json` and copy to
   `ios/DaysCounterCore/Sources/DaysCounterCore/Resources/i18n/` (CI checks they're identical).
   New user-facing strings go in **both** `en.json` and `ar.json`.
