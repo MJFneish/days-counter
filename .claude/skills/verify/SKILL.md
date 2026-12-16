@@ -29,6 +29,10 @@ behaviour is made — and verified — in both.
 
 ## iOS (`ios/`)
 
+**Paused (the owner, 2026-12-16): the `ios` CI job doesn't run at all — not on tags, and never started
+by Claude — until the owner says iOS testing can resume (`~/.claude/CLAUDE.md`). Write the iOS code and say
+"iOS untested — iOS CI is paused". What follows is the rule once it resumes.**
+
 This machine is Windows: there is no Xcode, so iOS is built and tested on GitHub's macOS runners
 (the `ios` job in `.github/workflows/ci.yml`). **It runs only every 10th version** — on the tag of
 an `x.y1.0` release (v2.1.0, v2.11.0, …) — or by hand when the user asks (`gh workflow run CI

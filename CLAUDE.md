@@ -53,6 +53,10 @@ names in those sections are v1's (TypeScript, in git history) unless a Kotlin/Sw
   `xcodebuild test` (app build + UI smoke test on the newest iPhone simulator), screenshots in the
   `ios-screenshots` artifact (kept 3 days). Each run takes several minutes: fix every compile error
   from one log in one round.
+- **The `ios` CI job is paused (the owner, 2026-12-16):** it doesn't run at all — not on tags, and never
+  started by Claude — until the owner says iOS testing can resume (`~/.claude/CLAUDE.md`); the workflow's
+  `ios` job starts only by hand. Write the iOS code and say "iOS untested — iOS CI is paused". The next
+  bullet is the rule once it resumes.
 - **The `ios` job runs only every 10th version** (the user's rule for all their projects, since
   2026-12-14): on the tag of an `x.y1.0` release — v2.1.0, then v2.11.0, v2.21.0 … — or by hand
   when the user asks (`gh workflow run CI -f ios=true`, `--ref <branch>` for another branch).
